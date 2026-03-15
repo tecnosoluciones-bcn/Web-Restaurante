@@ -1,1 +1,330 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restaurant Can Magi | Tapas en Barcelona</title>
+<meta name="description" content="Restaurant Can Magi en Nou Barris, Barcelona. Tapas, cocina catalana y mediterránea, desayunos, comidas y cenas.">
 
+<!-- Google Fonts -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root{
+--bg:#0b0b0c;
+--panel:rgba(255,255,255,.05);
+--panel2:rgba(255,255,255,.03);
+--line:rgba(255,255,255,.1);
+--text:#f5f5f4;
+--muted:rgba(255,255,255,.65);
+--accent:#f6c453;
+--green:#1fa463;
+--radius:22px;
+--max:1200px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+margin:0;
+font-family:Inter,system-ui;
+background:
+radial-gradient(circle at 10% 0%,rgba(246,196,83,.15),transparent 25%),
+radial-gradient(circle at 90% 10%,rgba(246,196,83,.08),transparent 25%),
+var(--bg);
+color:var(--text);
+}
+
+.container{width:min(var(--max),calc(100% - 32px));margin:auto}
+
+header{
+position:sticky;
+top:0;
+backdrop-filter:blur(14px);
+background:rgba(0,0,0,.65);
+border-bottom:1px solid var(--line);
+z-index:50;
+}
+
+.header-inner{
+height:70px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{display:flex;align-items:center;gap:12px}
+.logo-box{
+width:42px;height:42px;border-radius:12px;
+background:var(--panel);
+display:flex;align-items:center;justify-content:center
+}
+
+nav{display:flex;gap:22px;font-size:14px;color:var(--muted)}
+nav a:hover{color:white}
+
+.btn{
+display:inline-flex;align-items:center;justify-content:center;
+padding:12px 18px;border-radius:999px;font-weight:600;
+background:var(--panel);border:1px solid var(--line);
+transition:.2s
+}
+
+.btn:hover{transform:translateY(-1px)}
+
+.btn-primary{background:var(--accent);color:black;border:none}
+.btn-whatsapp{background:var(--green);border:none;color:white}
+
+.hero{padding:90px 0 50px}
+.hero-grid{
+display:grid;
+grid-template-columns:1.1fr .9fr;
+gap:40px;align-items:center
+}
+
+.badge{
+display:inline-flex;gap:8px;align-items:center;
+background:rgba(31,164,99,.12);
+color:#6ff0a9;
+border:1px solid rgba(31,164,99,.25);
+padding:8px 14px;border-radius:999px;font-size:13px
+}
+
+.dot{width:8px;height:8px;border-radius:50%;background:#6ff0a9}
+
+h1{
+font-size:clamp(38px,6vw,70px);
+margin:16px 0 0;
+line-height:.95;
+letter-spacing:-.03em
+}
+
+.lead{margin-top:18px;color:var(--muted);font-size:18px;max-width:620px}
+
+.hero-actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px}
+
+.card{
+background:var(--panel);
+border:1px solid var(--line);
+padding:22px;border-radius:var(--radius)
+}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+
+.metric{
+background:var(--panel2);
+border:1px solid var(--line);
+padding:16px;border-radius:16px;text-align:center
+}
+
+.metric strong{font-size:20px}
+.metric small{display:block;color:rgba(255,255,255,.45);font-size:11px;margin-top:4px}
+
+.section{padding:60px 0}
+
+.section h2{font-size:34px;margin-bottom:24px}
+
+.menu-grid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:20px
+}
+
+.menu-card{overflow:hidden}
+
+.menu-img{
+height:150px;
+background:
+radial-gradient(circle at 30% 30%,rgba(246,196,83,.35),transparent 20%),
+radial-gradient(circle at 80% 70%,rgba(255,140,0,.15),transparent 25%);
+border-bottom:1px solid var(--line)
+}
+
+.menu-body{padding:18px}
+
+.menu-row{display:flex;justify-content:space-between;gap:10px}
+.menu-row h3{margin:0;font-size:20px}
+
+.price{
+background:rgba(246,196,83,.12);
+border:1px solid rgba(246,196,83,.2);
+padding:6px 10px;border-radius:999px;font-size:13px;font-weight:600
+}
+
+.services{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.service{background:var(--panel2);padding:14px;border-radius:14px;border:1px solid var(--line)}
+
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.review{background:var(--panel);padding:20px;border-radius:20px;border:1px solid var(--line)}
+
+.review strong{display:block;margin-bottom:6px}
+
+.map-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:24px}
+
+iframe{width:100%;height:420px;border:0;border-radius:20px}
+
+footer{border-top:1px solid var(--line);padding:30px 0;margin-top:60px}
+
+.floating{
+position:fixed;bottom:18px;right:18px;background:var(--green);
+padding:14px 20px;border-radius:999px;color:white;font-weight:600
+}
+
+@media(max-width:900px){
+.hero-grid,.menu-grid,.reviews,.map-grid{grid-template-columns:1fr}
+.grid3{grid-template-columns:1fr}
+.services{grid-template-columns:1fr}
+nav{display:none}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container header-inner">
+<div class="logo">
+<div class="logo-box">🍽️</div>
+<div>
+<strong>Restaurant Can Magi</strong><br>
+<small style="color:#f0cf78">Nou Barris · Barcelona</small>
+</div>
+</div>
+
+<nav>
+<a href="#inicio">Inicio</a>
+<a href="#carta">Carta</a>
+<a href="#servicios">Servicios</a>
+<a href="#opiniones">Opiniones</a>
+<a href="#ubicacion">Ubicación</a>
+</nav>
+
+<a class="btn btn-primary" href="tel:+34932749498">Reservar</a>
+</div>
+</header>
+
+<section class="hero" id="inicio">
+<div class="container hero-grid">
+
+<div>
+<div class="badge"><span class="dot"></span> Abierto ahora · 07:00 – 00:00</div>
+<h1>Tapas auténticas en Nou Barris.</h1>
+<p class="lead">Restaurant Can Magi ofrece cocina catalana y mediterránea con un ambiente cercano, ideal para desayunos, comidas, cenas y tapeo.</p>
+
+<div class="hero-actions">
+<a class="btn btn-primary" href="tel:+34932749498">Reservar mesa</a>
+<a class="btn" href="#ubicacion">Cómo llegar</a>
+<a class="btn btn-whatsapp" href="https://wa.me/34932749498">WhatsApp</a>
+</div>
+
+<div class="grid3">
+<div class="card">Tapas mediterráneas frescas</div>
+<div class="card">Abierto todo el día</div>
+<div class="card">4.4⭐ en Google</div>
+</div>
+
+<div class="grid3">
+<div class="metric"><strong>1497</strong><small>reseñas</small></div>
+<div class="metric"><strong>07‑00</strong><small>horario</small></div>
+<div class="metric"><strong>€€</strong><small>precio</small></div>
+</div>
+
+</div>
+
+<div class="card">
+<h3>Restaurant Can Magi</h3>
+<p class="lead">Pg. de Valldaura 137<br>08042 Barcelona</p>
+<a class="btn btn-primary" href="tel:+34932749498">+34 932 74 94 98</a>
+</div>
+
+</div>
+</section>
+
+<section class="section" id="carta">
+<div class="container">
+<h2>Carta destacada</h2>
+
+<div class="menu-grid">
+
+<div class="menu-card card">
+<div class="menu-img"></div>
+<div class="menu-body">
+<div class="menu-row"><h3>Patatas Bravas</h3><span class="price">7.90€</span></div>
+<p class="lead">Crujientes con salsa brava y alioli.</p>
+</div>
+</div>
+
+<div class="menu-card card">
+<div class="menu-img"></div>
+<div class="menu-body">
+<div class="menu-row"><h3>Gambas al Ajillo</h3><span class="price">12.50€</span></div>
+<p class="lead">Gambas salteadas con ajo y aceite.</p>
+</div>
+</div>
+
+<div class="menu-card card">
+<div class="menu-img"></div>
+<div class="menu-body">
+<div class="menu-row"><h3>Calamares</h3><span class="price">11.80€</span></div>
+<p class="lead">Calamar fresco a la plancha.</p>
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+<section class="section" id="servicios">
+<div class="container">
+<h2>Servicios</h2>
+<div class="services">
+<div class="service">Terraza</div>
+<div class="service">Delivery</div>
+<div class="service">Para llevar</div>
+<div class="service">Reservas</div>
+<div class="service">Parking cercano</div>
+<div class="service">Accesible</div>
+</div>
+</div>
+</section>
+
+<section class="section" id="opiniones">
+<div class="container">
+<h2>Opiniones</h2>
+<div class="reviews">
+<div class="review"><strong>Juanjo Diaz</strong>★★★★★<p class="lead">Excelente comida catalana y muy buen servicio.</p></div>
+<div class="review"><strong>maxdod96</strong>★★★★★<p class="lead">Gran experiencia y trato muy amable.</p></div>
+<div class="review"><strong>Marieginecarosos</strong>★★★★★<p class="lead">Vamos a menudo y siempre salimos contentos.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section" id="ubicacion">
+<div class="container">
+<h2>Ubicación</h2>
+<div class="map-grid">
+
+<div class="card">
+<p>Pg. de Valldaura 137<br>Barcelona</p>
+<a class="btn btn-primary" href="https://maps.google.com/?q=Pg.%20de%20Valldaura%20137%20Barcelona">Abrir en Maps</a>
+</div>
+
+<iframe src="https://www.google.com/maps?q=Pg.%20de%20Valldaura%20137%20Barcelona&output=embed"></iframe>
+
+</div>
+</div>
+</section>
+
+<footer>
+<div class="container">
+<strong>Restaurant Can Magi</strong>
+<p class="lead">Landing simple preparada para GitHub Pages.</p>
+</div>
+</footer>
+
+<a class="floating" href="https://wa.me/34932749498">WhatsApp</a>
+
+</body>
+</html>
